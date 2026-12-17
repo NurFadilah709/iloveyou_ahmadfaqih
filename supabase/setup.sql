@@ -22,18 +22,17 @@ create table if not exists public.admins (
 
 create table if not exists public.site_content (
   slug       text primary key
-             check (slug in ('settings', 'foto', 'bunga', 'lagu', 'pesan', 'kenangan')),
+             check (slug in ('settings', 'foto', 'bunga', 'lagu', 'pesan')),
   data       jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
 
 create table if not exists public.photos (
   id           uuid primary key default gen_random_uuid(),
-  album        text not null check (album in ('foto', 'kenangan')),
+  album        text not null check (album = 'foto'),
   image_url    text not null check (char_length(image_url) <= 2000),
   storage_path text,                         -- null = gambar bawaan (placeholder)
   caption      text not null default '' check (char_length(caption) <= 2000),
-  date_label   text not null default '' check (char_length(date_label) <= 120),
   position     integer not null default 0,
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now()

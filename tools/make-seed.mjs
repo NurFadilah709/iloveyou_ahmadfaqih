@@ -22,12 +22,12 @@ let sql = `-- ==================================================================
 for (const [slug, data] of Object.entries(content)) {
   sql += `insert into public.site_content (slug, data) values (${lit(slug)}, ${json(data)})\non conflict (slug) do nothing;\n\n`;
 }
-for (const album of ['foto', 'kenangan']) {
+for (const album of ['foto']) {
   const rows = photos.filter((p) => p.album === album);
   sql += `-- foto placeholder album "${album}" (hanya jika album masih kosong)\n`;
-  sql += `insert into public.photos (album, image_url, caption, date_label, position)\nselect * from (values\n`;
-  sql += rows.map((r) => `  (${lit(r.album)}, ${lit(r.image_url)}, ${lit(r.caption)}, ${lit(r.date_label)}, ${r.position})`).join(',\n');
-  sql += `\n) as v(album, image_url, caption, date_label, position)\nwhere not exists (select 1 from public.photos where album = ${lit(album)});\n\n`;
+  sql += `insert into public.photos (album, image_url, caption, position)\nselect * from (values\n`;
+  sql += rows.map((r) => `  (${lit(r.album)}, ${lit(r.image_url)}, ${lit(r.caption)}, ${r.position})`).join(',\n');
+  sql += `\n) as v(album, image_url, caption, position)\nwhere not exists (select 1 from public.photos where album = ${lit(album)});\n\n`;
 }
 writeFileSync(join(root, 'supabase', 'seed.sql'), sql);
 console.log('OK: supabase/seed.sql dibuat');

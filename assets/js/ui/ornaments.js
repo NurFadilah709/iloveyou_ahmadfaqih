@@ -21,7 +21,6 @@ export const icons = {
   bouquet: `<svg viewBox="0 0 48 48" aria-hidden="true" ${line}><path d="M15 25l9 17 9-17"/><path d="M19.5 33.5h9"/><circle cx="18" cy="18" r="5"/><circle cx="30" cy="18" r="5"/><circle cx="24" cy="11" r="5"/><circle cx="24" cy="11" r="1.4"/><circle cx="18" cy="18" r="1.4"/><circle cx="30" cy="18" r="1.4"/><path d="M13 22c-3.5 0-6-2.5-6.5-6 3.5 0 6 2 6.5 6zM35 22c3.5 0 6-2.5 6.5-6-3.5 0-6 2-6.5 6z"/></svg>`,
   vinyl: `<svg viewBox="0 0 48 48" aria-hidden="true" ${line}><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="5.5"/><circle cx="24" cy="24" r="1.2" fill="currentColor"/><path d="M24 12.5A11.5 11.5 0 0 1 35.5 24M24 16.5A7.5 7.5 0 0 1 31.5 24"/></svg>`,
   letter: `<svg viewBox="0 0 48 48" aria-hidden="true" ${line}><rect x="7" y="13" width="34" height="23" rx="2"/><path d="M7 15l17 12 17-12"/><path d="M24 33.2s-3.6-2.2-4.6-4.4c-.7-1.6.3-3.3 2-3.3 1 0 1.8.6 2.6 1.6.8-1 1.6-1.6 2.6-1.6 1.7 0 2.7 1.7 2 3.3-1 2.2-4.6 4.4-4.6 4.4z" fill="currentColor" stroke="none" opacity=".55"/></svg>`,
-  memories: `<svg viewBox="0 0 48 48" aria-hidden="true" ${line}><g transform="rotate(-9 18 25)"><rect x="8" y="12" width="20" height="25" rx="1.5"/></g><g transform="rotate(7 29 23)"><rect x="19" y="9" width="21" height="26" rx="1.5" fill="var(--icon-fill, #fffdf9)"/><path d="M22.5 27l4.5-5 3.5 3.5 3-3 3.5 4.5"/><circle cx="25.5" cy="15.5" r="1.6"/><path d="M22.5 31h13"/></g></svg>`,
 };
 
 /* ---------- Pita (bow) ---------- */

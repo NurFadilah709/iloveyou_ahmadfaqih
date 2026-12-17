@@ -1,6 +1,6 @@
 # Hadiah Digital — Aesthetic Soft Blue Digital Scrapbook
 
-Website statis (HTML, CSS, JS murni — tanpa build). Konten akan dikelola lewat dashboard admin + Supabase (Tahap 3–5).
+Website statis (HTML, CSS, JS murni — tanpa build). Halaman publik berjalan tanpa Supabase.
 
 ## Menjalankan di laptop
 ```
@@ -12,7 +12,7 @@ node tools/screenshot.mjs   # uji otomatis + screenshot (HP & laptop) ke folder 
 | Folder | Isi |
 |---|---|
 | `index.html`, `menu.html` | Halaman pembuka & menu hadiah |
-| `gift/` | 5 halaman hadiah: foto, bunga, lagu, pesan, kenangan |
+| `gift/` | 4 halaman hadiah: foto, bunga, lagu, pesan |
 | `admin/` | Dashboard admin (Tahap 3) |
 | `assets/css/` | `base.css` (warna, font, komponen) + `pages/` per halaman |
 | `assets/js/config.js` | Konfigurasi Supabase (hanya URL + anon key) |

@@ -1,6 +1,6 @@
-// Bagian dashboard: Kelola Foto & Kelola Kenangan.
+// Bagian dashboard: Kelola Foto.
 //  • Tambah / ganti / hapus foto → langsung tersimpan (ada notifikasi).
-//  • Caption, tanggal, urutan, dan judul halaman → tersimpan saat klik SIMPAN.
+//  • Caption, urutan, dan judul halaman → tersimpan saat klik SIMPAN.
 import { el } from '../../ui/common.js';
 import { icons } from '../icons.js';
 import { assetUrl, siteUrl } from '../../data/content.js';
@@ -8,7 +8,7 @@ import { friendlyError } from '../../data/backend.js';
 import { field, group, fillFields, readFields, savebar, toast, confirmDialog } from '../ui.js';
 import { prepareImage, FileError } from '../media.js';
 
-export function gallery({ album, title, intro, withDate, previewPage }) {
+export function gallery({ album, title, intro, previewPage }) {
   return async function render(root, ctx) {
     const { backend } = ctx;
     let pageData = structuredClone(ctx.content[album]);
@@ -37,7 +37,7 @@ export function gallery({ album, title, intro, withDate, previewPage }) {
         el('header', { class: 'card__head card__head--row' },
           el('div', {},
             el('h2', { class: 'card__title' }, 'Foto ', count),
-            el('p', { class: 'card__desc', text: 'Tambah, ganti, dan hapus langsung tersimpan. Caption, tanggal & urutan tersimpan saat klik SIMPAN.' })),
+            el('p', { class: 'card__desc', text: 'Tambah, ganti, dan hapus langsung tersimpan. Caption & urutan tersimpan saat klik SIMPAN.' })),
           addBtn),
         progress,
         list),
@@ -61,9 +61,6 @@ export function gallery({ album, title, intro, withDate, previewPage }) {
       caption.value = it.caption || '';
       caption.addEventListener('input', () => { it.caption = caption.value; bar.markDirty(); });
 
-      const date = withDate ? el('input', { type: 'text', maxlength: 120, placeholder: 'Tanggal / keterangan waktu', 'aria-label': `Tanggal foto ${i + 1}` }) : null;
-      if (date) { date.value = it.date_label || ''; date.addEventListener('input', () => { it.date_label = date.value; bar.markDirty(); }); }
-
       const replaceInput = el('input', { type: 'file', accept: 'image/*', class: 'sr-only' });
       replaceInput.addEventListener('change', () => { const f = replaceInput.files[0]; replaceInput.value = ''; if (f) replacePhoto(it, f); });
 
@@ -71,7 +68,7 @@ export function gallery({ album, title, intro, withDate, previewPage }) {
         el('div', { class: 'photo-item__thumb' },
           el('img', { src: assetUrl(it.image_url), alt: it.caption || `Foto ${i + 1}`, loading: 'lazy' }),
           el('span', { class: 'photo-item__no', text: String(i + 1).padStart(2, '0') })),
-        el('div', { class: 'photo-item__fields' }, caption, date),
+        el('div', { class: 'photo-item__fields' }, caption),
         el('div', { class: 'photo-item__actions' },
           el('button', { type: 'button', class: 'icon-btn', title: 'Pindah ke atas', 'aria-label': `Pindahkan foto ${i + 1} ke atas`, disabled: i === 0, html: icons.up, onclick: () => move(i, -1) }),
           el('button', { type: 'button', class: 'icon-btn', title: 'Pindah ke bawah', 'aria-label': `Pindahkan foto ${i + 1} ke bawah`, disabled: i === items.length - 1, html: icons.down, onclick: () => move(i, 1) }),
@@ -103,11 +100,11 @@ export function gallery({ album, title, intro, withDate, previewPage }) {
           const img = await prepareImage(f);
           up = await backend.upload(img, album);
           const row = await backend.insertPhoto({
-            album, image_url: up.url, storage_path: up.path, caption: '', date_label: '',
+            album, image_url: up.url, storage_path: up.path, caption: '',
             position: items.length ? Math.max(...items.map((x) => x.position)) + 1 : 0,
           });
           items.push(row);
-          saved.set(row.id, { caption: row.caption, date_label: row.date_label });
+          saved.set(row.id, { caption: row.caption || '' });
           done++;
           draw();
         } catch (err) {
@@ -173,8 +170,8 @@ export function gallery({ album, title, intro, withDate, previewPage }) {
         }
         for (const it of items) {
           const s = saved.get(it.id);
-          if (s && (s.caption !== (it.caption || '') || s.date_label !== (it.date_label || ''))) {
-            await backend.updatePhoto(it.id, { caption: it.caption || '', date_label: it.date_label || '' });
+          if (s && s.caption !== (it.caption || '')) {
+            await backend.updatePhoto(it.id, { caption: it.caption || '' });
           }
         }
         const orderChanged = items.some((it, i) => it.position !== i);
@@ -195,14 +192,10 @@ export function gallery({ album, title, intro, withDate, previewPage }) {
 }
 
 function snapshot(items) {
-  return new Map(items.map((it) => [it.id, { caption: it.caption || '', date_label: it.date_label || '' }]));
+  return new Map(items.map((it) => [it.id, { caption: it.caption || '' }]));
 }
 
 export const foto = gallery({
   album: 'foto', title: 'Kelola Foto', previewPage: 'gift/foto.html',
   intro: 'Foto-foto polaroid di halaman Foto.',
-});
-export const kenangan = gallery({
-  album: 'kenangan', title: 'Kelola Kenangan', previewPage: 'gift/kenangan.html', withDate: true,
-  intro: 'Galeri scrapbook di halaman Kenangan Foto, lengkap dengan tanggal & caption.',
 });

@@ -7,15 +7,11 @@ export function toRows(c) {
   const content = {
     settings: c.settings,
     foto: { title: c.foto.title, subtitle: c.foto.subtitle },
-    kenangan: { title: c.kenangan.title, subtitle: c.kenangan.subtitle },
     bunga: { imagePath: '', ...c.bunga },
     lagu: { coverPath: '', audioPath: '', ...c.lagu },
     pesan: c.pesan,
   };
-  const photos = [
-    ...c.foto.photos.map((p, i) => ({ album: 'foto', image_url: p.src, caption: p.caption || '', date_label: '', position: i })),
-    ...c.kenangan.items.map((k, i) => ({ album: 'kenangan', image_url: k.src, caption: k.caption || '', date_label: k.date || '', position: i })),
-  ];
+  const photos = c.foto.photos.map((p, i) => ({ album: 'foto', image_url: p.src, caption: p.caption || '', position: i }));
   return { content, photos };
 }
 
@@ -38,12 +34,10 @@ export function fromRows(defaults, contentRows, photoRows) {
   out.lagu = deepMerge(out.lagu, by.lagu);
   out.pesan = deepMerge(out.pesan, by.pesan);
   Object.assign(out.foto, pick(by.foto, ['title', 'subtitle']));
-  Object.assign(out.kenangan, pick(by.kenangan, ['title', 'subtitle']));
 
   if (photoRows) {
     const sorted = [...photoRows].sort((a, b) => a.position - b.position || String(a.created_at).localeCompare(String(b.created_at)));
     out.foto.photos = sorted.filter((p) => p.album === 'foto').map((p) => ({ id: p.id, src: p.image_url, caption: p.caption }));
-    out.kenangan.items = sorted.filter((p) => p.album === 'kenangan').map((p) => ({ id: p.id, src: p.image_url, caption: p.caption, date: p.date_label }));
   }
   return out;
 }

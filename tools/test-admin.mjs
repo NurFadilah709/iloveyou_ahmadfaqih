@@ -65,7 +65,7 @@ for (const [vp, opts] of Object.entries(viewports)) {
 
   await page.click('#demo-login');
   await page.waitForSelector('#app-view:not([hidden]) .stats');
-  check(T('login → dashboard tampil'), (await page.locator('.stat').count()) === 6);
+  check(T('login → dashboard tampil'), (await page.locator('.stat').count()) === 5);
   await shot('2-dashboard', true);
 
   /* ---- 2. Pengaturan ---- */
@@ -120,14 +120,7 @@ for (const [vp, opts] of Object.entries(viewports)) {
   await page.fill('[data-path="title"]', 'Judul Foto Uji');
   await saveAndWait();
 
-  /* ---- 5. Kenangan: tanggal + caption ---- */
-  await nav('kenangan');
-  await page.fill('.photo-item:first-child input[type=text]', '14 Februari 2026');
-  await page.fill('.photo-item:first-child textarea', 'Kenangan pertama uji');
-  await saveAndWait();
-  check(T('kenangan: tanggal & caption tersimpan'), true);
-
-  /* ---- 6. Bunga: teks + gambar ---- */
+  /* ---- 5. Bunga: teks + gambar ---- */
   await nav('bunga');
   await page.fill('[data-path="tagTo"]', 'Penerima Uji');
   await page.setInputFiles('.media input[type=file]', { name: 'buket.png', mimeType: 'image/png', buffer: await makePng('#9dbbdc') });
@@ -136,7 +129,7 @@ for (const [vp, opts] of Object.entries(viewports)) {
   await saveAndWait();
   check(T('bunga: teks & gambar tersimpan'), true);
 
-  /* ---- 7. Lagu: judul + audio ---- */
+  /* ---- 6. Lagu: judul + audio ---- */
   await nav('lagu');
   await page.fill('[data-path="title"]', 'Lagu Uji');
   await page.setInputFiles('.grid-2--media .media:last-child input[type=file]', { name: 'lagu.wav', mimeType: 'audio/wav', buffer: AUDIO });
@@ -145,7 +138,7 @@ for (const [vp, opts] of Object.entries(viewports)) {
   await saveAndWait();
   check(T('lagu: judul & audio tersimpan'), true);
 
-  /* ---- 8. Pesan ---- */
+  /* ---- 7. Pesan ---- */
   await nav('pesan');
   await page.fill('[data-path="body"]', 'Paragraf uji pertama.\n\nParagraf uji kedua.');
   await page.fill('[data-path="signature"]', 'Pengirim Uji');
@@ -153,19 +146,17 @@ for (const [vp, opts] of Object.entries(viewports)) {
   await saveAndWait();
   check(T('pesan: isi & tanda tangan tersimpan'), true);
 
-  /* ---- 9. Cek website publik ---- */
+  /* ---- 8. Cek website publik ---- */
   const pub = await ctx.newPage();
   pub.on('pageerror', (e) => errors.push(`publik: ${e.message}`));
   await pub.goto(`${BASE}menu.html`); await pub.waitForTimeout(1200);
   check(T('publik: judul menu berubah'), (await pub.textContent('.menu__title')) === 'Menu Uji Admin');
-  check(T('publik: hadiah Bunga tersembunyi'), (await pub.locator('.gift-card').count()) === 4);
+  check(T('publik: hadiah Bunga tersembunyi'), (await pub.locator('.gift-card').count()) === 3);
   await pub.goto(`${BASE}gift/foto.html`); await pub.waitForTimeout(1200);
   const caps = await pub.$$eval('.polaroid__cap', (n) => n.map((x) => x.textContent));
   check(T('publik: jumlah foto sesuai'), caps.length === n1, `${caps.length} foto`);
   check(T('publik: caption & urutan baru tampil'), caps.includes('Caption foto uji') && caps.indexOf('Caption foto uji') < caps.length - 1);
   check(T('publik: judul foto berubah'), (await pub.textContent('.hero__title')) === 'Judul Foto Uji');
-  await pub.goto(`${BASE}gift/kenangan.html`); await pub.waitForTimeout(1200);
-  check(T('publik: tanggal & caption kenangan tampil'), (await pub.textContent('.memory__date')) === '14 Februari 2026' && (await pub.textContent('.memory__caption')) === 'Kenangan pertama uji');
   await pub.goto(`${BASE}gift/bunga.html`); await pub.waitForTimeout(1500);
   check(T('publik: gambar & teks bunga tampil'), (await pub.locator('.bouquet__img').count()) === 1 && (await pub.textContent('.tag__name')) === 'Penerima Uji');
   await pub.goto(`${BASE}gift/lagu.html`); await pub.waitForTimeout(1000);
@@ -179,7 +170,7 @@ for (const [vp, opts] of Object.entries(viewports)) {
   check(T('publik: reaksi tombol menolak dari pengaturan'), /reaksi uji/.test(await pub.textContent('#sad-bubble-text')));
   await pub.close();
 
-  /* ---- 10. Logout ---- */
+  /* ---- 9. Logout ---- */
   if (isHp) { await page.click('#menu-btn'); await page.waitForTimeout(400); await shot('9-menu-hp'); }
   await page.click('#side-logout');
   await page.waitForSelector('#login-view:not([hidden])');

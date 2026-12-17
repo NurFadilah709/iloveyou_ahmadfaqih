@@ -184,7 +184,7 @@ async function demoBackend() {
     },
     async insertPhoto(row) {
       requireLogin();
-      const r = { caption: '', date_label: '', storage_path: null, ...row, id: uid(), created_at: now(), updated_at: now() };
+      const r = { caption: '', storage_path: null, ...row, id: uid(), created_at: now(), updated_at: now() };
       state.photos.push(r); await save(); return structuredClone(r);
     },
     async updatePhoto(id, patch) {

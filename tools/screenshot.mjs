@@ -93,11 +93,11 @@ for (const [vpName, vp] of Object.entries(viewports)) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(400);
   await shot('2-menu');
-  check(`[${vpName}] menu: 5 kartu hadiah`, (await page.locator('.gift-card').count()) === 5);
+  check(`[${vpName}] menu: 4 kartu hadiah`, (await page.locator('.gift-card').count()) === 4);
   await noHScroll('menu');
 
   // 3. Halaman detail
-  const gifts = ['foto', 'bunga', 'lagu', 'pesan', 'kenangan'];
+  const gifts = ['foto', 'bunga', 'lagu', 'pesan'];
   for (const [i, g] of gifts.entries()) {
     await page.goto(`${BASE}menu.html`); await settle(600);
     await Promise.all([page.waitForURL(new RegExp(`gift/${g}\\.html`)), page.locator('.gift-card').nth(i).click()]);
@@ -111,7 +111,7 @@ for (const [vpName, vp] of Object.entries(viewports)) {
     check(`[${vpName}] kartu ${g} membuka halaman ${g}`, page.url().includes(`gift/${g}.html`));
     await noHScroll(g);
 
-    if (g === 'foto' || g === 'kenangan') {
+    if (g === 'foto') {
       const imgs = await page.evaluate(() => [...document.querySelectorAll('main img')].map((im) => im.complete && im.naturalWidth > 0));
       check(`[${vpName}] ${g}: semua foto termuat`, imgs.length > 0 && imgs.every(Boolean), `${imgs.length} foto`);
     }

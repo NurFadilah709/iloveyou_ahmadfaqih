@@ -45,11 +45,6 @@ const files = [
   ['foto-4.svg', 1000, 750, 'foto 4'],
   ['foto-5.svg', 800, 1000, 'foto 5'],
   ['foto-6.svg', 900, 900, 'foto 6'],
-  ['kenangan-1.svg', 1200, 800, 'kenangan 1'],
-  ['kenangan-2.svg', 800, 1000, 'kenangan 2'],
-  ['kenangan-3.svg', 900, 900, 'kenangan 3'],
-  ['kenangan-4.svg', 1200, 750, 'kenangan 4'],
-  ['kenangan-5.svg', 750, 1000, 'kenangan 5'],
   ['cover.svg', 800, 800, 'cover lagu'],
 ];
 

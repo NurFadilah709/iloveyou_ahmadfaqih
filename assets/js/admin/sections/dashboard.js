@@ -8,7 +8,6 @@ export async function dashboard(root, ctx) {
   const { content, photos } = await ctx.backend.loadAll();
   const updated = Object.fromEntries(content.map((r) => [r.slug, r.updated_at]));
   const fotoCount = photos.filter((p) => p.album === 'foto').length;
-  const kenanganCount = photos.filter((p) => p.album === 'kenangan').length;
   const latest = (album) => photos.filter((p) => p.album === album).map((p) => p.updated_at || p.created_at).sort().at(-1);
   const lagu = ctx.content.lagu;
   const visible = Object.values(ctx.content.settings.sections || {}).filter((s) => s.visible !== false).length;
@@ -29,11 +28,10 @@ export async function dashboard(root, ctx) {
 
     el('div', { class: 'stats' },
       stat('foto', 'camera', 'Foto', String(fotoCount), `diubah ${formatTime(latest('foto') || updated.foto)}`),
-      stat('kenangan', 'memories', 'Kenangan', String(kenanganCount), `diubah ${formatTime(latest('kenangan') || updated.kenangan)}`),
       stat('lagu', 'vinyl', 'Lagu', lagu.title || '—', lagu.artist || ''),
       stat('pesan', 'letter', 'Pesan', ctx.content.pesan.title || '—', `diubah ${formatTime(updated.pesan)}`),
       stat('bunga', 'bouquet', 'Bunga', ctx.content.bunga.title || '—', `diubah ${formatTime(updated.bunga)}`),
-      stat('pengaturan', 'settings', 'Hadiah tampil', `${visible} dari 5`, `diubah ${formatTime(updated.settings)}`)),
+      stat('pengaturan', 'settings', 'Hadiah tampil', `${visible} dari 4`, `diubah ${formatTime(updated.settings)}`)),
 
     el('section', { class: 'card card--tips' },
       el('header', { class: 'card__head' }, el('h2', { class: 'card__title', text: 'Cara mengedit' })),

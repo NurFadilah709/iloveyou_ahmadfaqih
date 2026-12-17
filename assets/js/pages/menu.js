@@ -10,8 +10,8 @@ const { settings } = content;
 document.title = `${settings.menu.title} · ${settings.siteTitle}`;
 bindText(content);
 
-const tilts = ['-1.6deg', '1.2deg', '-.8deg', '1.5deg', '-1.2deg'];
-const tapes = ['washi', 'washi washi--dots', '', 'washi washi--solid', 'washi'];
+const tilts = ['-1.6deg', '1.2deg', '-.8deg', '1.5deg'];
+const tapes = ['washi', 'washi washi--dots', '', 'washi washi--solid'];
 
 const grid = $('#gift-grid');
 grid.replaceChildren(...visibleGifts(settings).map((g, i) => {

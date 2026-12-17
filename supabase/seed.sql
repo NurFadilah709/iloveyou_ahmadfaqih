@@ -41,10 +41,6 @@ insert into public.site_content (slug, data) values ('settings', $json${
     "pesan": {
       "visible": true,
       "desc": "[deskripsi singkat hadiah pesan]"
-    },
-    "kenangan": {
-      "visible": true,
-      "desc": "[deskripsi singkat kenangan foto]"
     }
   },
   "footer": "[teks kecil di bagian bawah]"
@@ -54,12 +50,6 @@ on conflict (slug) do nothing;
 insert into public.site_content (slug, data) values ('foto', $json${
   "title": "[Judul Halaman Foto]",
   "subtitle": "[subjudul halaman foto]"
-}$json$::jsonb)
-on conflict (slug) do nothing;
-
-insert into public.site_content (slug, data) values ('kenangan', $json${
-  "title": "[Judul Halaman Kenangan]",
-  "subtitle": "[subjudul halaman kenangan]"
 }$json$::jsonb)
 on conflict (slug) do nothing;
 
@@ -96,25 +86,14 @@ insert into public.site_content (slug, data) values ('pesan', $json${
 on conflict (slug) do nothing;
 
 -- foto placeholder album "foto" (hanya jika album masih kosong)
-insert into public.photos (album, image_url, caption, date_label, position)
+insert into public.photos (album, image_url, caption, position)
 select * from (values
-  ('foto', 'assets/img/placeholder/foto-1.svg', '[caption foto 1]', '', 0),
-  ('foto', 'assets/img/placeholder/foto-2.svg', '[caption foto 2]', '', 1),
-  ('foto', 'assets/img/placeholder/foto-3.svg', '[caption foto 3]', '', 2),
-  ('foto', 'assets/img/placeholder/foto-4.svg', '[caption foto 4]', '', 3),
-  ('foto', 'assets/img/placeholder/foto-5.svg', '[caption foto 5]', '', 4),
-  ('foto', 'assets/img/placeholder/foto-6.svg', '[caption foto 6]', '', 5)
-) as v(album, image_url, caption, date_label, position)
+  ('foto', 'assets/img/placeholder/foto-1.svg', '[caption foto 1]', 0),
+  ('foto', 'assets/img/placeholder/foto-2.svg', '[caption foto 2]', 1),
+  ('foto', 'assets/img/placeholder/foto-3.svg', '[caption foto 3]', 2),
+  ('foto', 'assets/img/placeholder/foto-4.svg', '[caption foto 4]', 3),
+  ('foto', 'assets/img/placeholder/foto-5.svg', '[caption foto 5]', 4),
+  ('foto', 'assets/img/placeholder/foto-6.svg', '[caption foto 6]', 5)
+) as v(album, image_url, caption, position)
 where not exists (select 1 from public.photos where album = 'foto');
-
--- foto placeholder album "kenangan" (hanya jika album masih kosong)
-insert into public.photos (album, image_url, caption, date_label, position)
-select * from (values
-  ('kenangan', 'assets/img/placeholder/kenangan-1.svg', '[caption kenangan 1]', '[tanggal]', 0),
-  ('kenangan', 'assets/img/placeholder/kenangan-2.svg', '[caption kenangan 2]', '[tanggal]', 1),
-  ('kenangan', 'assets/img/placeholder/kenangan-3.svg', '[caption kenangan 3]', '[tanggal]', 2),
-  ('kenangan', 'assets/img/placeholder/kenangan-4.svg', '[caption kenangan 4]', '[tanggal]', 3),
-  ('kenangan', 'assets/img/placeholder/kenangan-5.svg', '[caption kenangan 5]', '[tanggal]', 4)
-) as v(album, image_url, caption, date_label, position)
-where not exists (select 1 from public.photos where album = 'kenangan');
 

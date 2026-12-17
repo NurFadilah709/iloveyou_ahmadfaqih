@@ -36,7 +36,6 @@ export const placeholderContent = {
       bunga: { visible: true, desc: '[deskripsi singkat hadiah bunga]' },
       lagu: { visible: true, desc: '[deskripsi singkat hadiah lagu]' },
       pesan: { visible: true, desc: '[deskripsi singkat hadiah pesan]' },
-      kenangan: { visible: true, desc: '[deskripsi singkat kenangan foto]' },
     },
     footer: '[teks kecil di bagian bawah]',
   },
@@ -80,15 +79,4 @@ export const placeholderContent = {
     signature: '[nama pengirim]',
   },
 
-  kenangan: {
-    title: '[Judul Halaman Kenangan]',
-    subtitle: '[subjudul halaman kenangan]',
-    items: [
-      { id: 'k1', src: 'assets/img/placeholder/kenangan-1.svg', caption: '[caption kenangan 1]', date: '[tanggal]' },
-      { id: 'k2', src: 'assets/img/placeholder/kenangan-2.svg', caption: '[caption kenangan 2]', date: '[tanggal]' },
-      { id: 'k3', src: 'assets/img/placeholder/kenangan-3.svg', caption: '[caption kenangan 3]', date: '[tanggal]' },
-      { id: 'k4', src: 'assets/img/placeholder/kenangan-4.svg', caption: '[caption kenangan 4]', date: '[tanggal]' },
-      { id: 'k5', src: 'assets/img/placeholder/kenangan-5.svg', caption: '[caption kenangan 5]', date: '[tanggal]' },
-    ],
-  },
 };

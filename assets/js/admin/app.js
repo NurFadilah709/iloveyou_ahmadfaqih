@@ -11,7 +11,7 @@ import { placeholderContent } from '../data/placeholder.js';
 import { toRows, deepMerge } from '../data/shape.js';
 import { toast, confirmDialog, dirtyState } from './ui.js';
 import { dashboard } from './sections/dashboard.js';
-import { foto, kenangan } from './sections/gallery.js';
+import { foto } from './sections/gallery.js';
 import { bunga, lagu, pesan, pengaturan } from './sections/forms.js';
 
 const ROUTES = [
@@ -20,7 +20,6 @@ const ROUTES = [
   { key: 'bunga', label: 'Kelola Bunga', icon: 'bouquet', render: bunga },
   { key: 'lagu', label: 'Kelola Lagu', icon: 'vinyl', render: lagu },
   { key: 'pesan', label: 'Kelola Pesan', icon: 'letter', render: pesan },
-  { key: 'kenangan', label: 'Kelola Kenangan', icon: 'memories', render: kenangan },
   { key: 'pengaturan', label: 'Pengaturan Website', icon: 'settings', render: pengaturan },
 ];
 
