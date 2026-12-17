@@ -47,6 +47,81 @@ for (const [vp, opts] of Object.entries(viewports)) {
     return cv.toDataURL('image/png').split(',')[1];
   }, color), 'base64');
 
+  /* ---- 0. Migrasi data demo lama ke placeholder terbaru ---- */
+  const migration = await ctx.newPage();
+  migration.on('pageerror', (e) => errors.push(`preview: ${e.message}`));
+  await migration.goto(`${BASE}menu.html`);
+  await migration.evaluate(async () => {
+    const { placeholderContent } = await import('/assets/js/data/placeholder.js');
+    const { toRows } = await import('/assets/js/data/shape.js');
+    const { content } = toRows(placeholderContent);
+    content.settings.sections.foto.desc = '[deskripsi singkat hadiah foto]';
+    content.settings.sections.bunga.desc = '[deskripsi singkat hadiah bunga]';
+    content.settings.sections.lagu.desc = '[deskripsi singkat hadiah lagu]';
+    content.settings.sections.pesan.desc = '[deskripsi singkat hadiah pesan]';
+    content.foto.title = '[Judul Halaman Foto]';
+    content.foto.subtitle = '[subjudul halaman foto]';
+    content.bunga.title = '[Judul Halaman Bunga]';
+    content.bunga.description = '[deskripsi / pesan singkat yang menyertai bunga]';
+    content.bunga.tagTo = 'Penerima demo tersimpan';
+    content.lagu.title = '[Judul Lagu]';
+    content.lagu.subtitle = '[subjudul halaman lagu]';
+    content.lagu.note = '[catatan tentang lagu ini]';
+    content.pesan.title = '[Judul Surat]';
+    content.pesan.date = '[tanggal]';
+    content.pesan.greeting = '[sapaan pembuka],';
+    content.pesan.body = '[paragraf pertama isi pesan]\n\n[paragraf kedua isi pesan]';
+    content.pesan.closing = '[kalimat penutup],';
+    content.pesan.signature = '[nama pengirim]';
+
+    const timestamp = new Date().toISOString();
+    const state = {
+      content: Object.entries(content).map(([slug, data]) => ({ slug, data, updated_at: timestamp })),
+      photos: Array.from({ length: 6 }, (_, i) => ({
+        album: 'foto',
+        image_url: `assets/img/placeholder/foto-${i + 1}.svg`,
+        caption: `[caption foto ${i + 1}]`,
+        position: i,
+        id: `legacy-${i}`,
+        storage_path: null,
+        created_at: timestamp,
+        updated_at: timestamp,
+      })),
+      files: {},
+    };
+    await new Promise((resolve, reject) => {
+      const request = indexedDB.open('gift-demo', 1);
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        const tx = db.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put(state, 'state');
+        tx.oncomplete = () => { db.close(); resolve(); };
+        tx.onerror = () => reject(tx.error);
+      };
+    });
+  });
+  await migration.goto(`${BASE}menu.html`);
+  await migration.waitForSelector('.gift-card__desc');
+  check(T('preview demo: deskripsi menu memakai placeholder terbaru'), (await migration.locator('.gift-card__desc').first().textContent()) === 'Our Little Memories');
+  await migration.goto(`${BASE}gift/foto.html`);
+  await migration.waitForFunction(() => document.querySelector('.hero__title')?.textContent === 'Potongan Cerita Kita');
+  check(T('preview demo: konten foto terbaru tampil'), (await migration.locator('.hero__title').textContent()) === 'Potongan Cerita Kita');
+  const migratedPhotos = await migration.locator('.polaroid').count();
+  check(T('preview demo: enam placeholder lama diperbarui menjadi tiga foto'), migratedPhotos === 3, `${migratedPhotos} foto`);
+  check(T('preview demo: cover lagu tidak masuk galeri'), (await migration.locator('.polaroid img').evaluateAll((imgs) => imgs.every((img) => !img.src.includes('cover-lagu-photomatics')))));
+  await migration.goto(`${BASE}gift/bunga.html`);
+  await migration.waitForFunction(() => document.querySelector('.hero__title')?.textContent === 'Flowers for My Favorite Person');
+  check(T('preview demo: konten terbaru dan data custom tetap tampil'), (await migration.locator('.hero__title').textContent()) === 'Flowers for My Favorite Person' && (await migration.locator('.tag__name').textContent()) === 'Penerima demo tersimpan');
+  await migration.goto(`${BASE}gift/lagu.html`);
+  await migration.waitForFunction(() => document.querySelector('.track__title')?.textContent === 'Percaya Jarak');
+  check(T('preview demo: konten lagu terbaru tampil'), (await migration.locator('.track__title').textContent()) === 'Percaya Jarak');
+  await migration.goto(`${BASE}gift/pesan.html`);
+  await migration.waitForFunction(() => document.querySelector('.hero__title')?.textContent === 'To My Favorite Person, Ahmad Faqih');
+  const greeting = await migration.locator('.letter__greeting').textContent();
+  check(T('preview demo: surat terbaru tampil'), greeting.startsWith('Aloww gantengkuuu'), greeting);
+  await migration.close();
+
   /* ---- 1. Login ---- */
   await page.goto(`${BASE}admin/`);
   await page.waitForSelector('#login-view:not([hidden])');

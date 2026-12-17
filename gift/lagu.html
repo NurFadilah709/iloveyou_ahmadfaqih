@@ -35,12 +35,12 @@
           <div class="record__disc"><span class="record__label"></span></div>
         </div>
         <img class="record__cover" id="cover" alt="Cover lagu">
+        <div class="record__youtube" id="youtube-player"></div>
       </div>
 
       <div class="track">
         <p class="kicker track__status" id="status">siap diputar</p>
         <h1 class="track__title" data-bind="lagu.title"></h1>
-        <p class="track__artist" data-bind="lagu.artist"></p>
 
         <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -55,9 +55,10 @@
           <button type="button" class="ctrl" id="fwd" aria-label="Maju 10 detik" data-icon="fwd10"></button>
         </div>
         <p class="player__error" id="error" role="alert" hidden>Audio belum bisa diputar. Coba lagi sebentar lagi, ya.</p>
+        <a class="player__youtube-link" id="youtube-link" target="_blank" rel="noopener noreferrer" hidden>Buka lagu di YouTube</a>
       </div>
 
-      <audio id="audio" preload="metadata"></audio>
+      <audio id="audio" preload="metadata" hidden></audio>
     </section>
 
     <aside class="song-note" data-reveal>

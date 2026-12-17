@@ -68,11 +68,23 @@
   z-index: 2;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 4px;
   box-shadow: var(--shadow);
   background: var(--powder);
+  transition: opacity .25s ease;
 }
+.record__youtube {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #111;
+}
+.record__youtube iframe { display: block; width: 100%; height: 100%; border: 0; }
+.player.is-playing .record__youtube { z-index: 3; }
+.player.is-playing .record__cover { opacity: 0; pointer-events: none; }
 .player.is-playing .record { transform: translateX(-12%); }
 .player.is-playing .record__vinyl { transform: translateX(30%); }
 .player.is-playing .record__disc { animation-play-state: running; }
@@ -85,7 +97,6 @@
   color: var(--navy);
   overflow-wrap: anywhere;
 }
-.track__artist { margin-top: 6px; font: italic 400 1.25rem var(--serif); color: var(--ink-soft); }
 
 .eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; margin: 18px 0 14px; }
 .eq i { width: 3px; height: 4px; border-radius: 2px; background: var(--dusty); transition: height .3s; }
@@ -161,6 +172,7 @@
 .ctrl--play svg { width: 26px; height: 26px; }
 .ctrl--play:hover { background: var(--navy-2); color: #fff; }
 .player__error { margin-top: 14px; font-size: .88rem; color: var(--steel); }
+.player__youtube-link { display: inline-block; margin-top: 10px; color: var(--steel); font-size: .9rem; }
 
 /* ---------- Catatan lagu ---------- */
 .song-note {

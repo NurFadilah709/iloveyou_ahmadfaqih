@@ -136,20 +136,83 @@ async function idbSet(key, val) {
   const db = await idb();
   return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(val, key); t.oncomplete = () => res(); t.onerror = () => rej(t.error); });
 }
+const isObject = (value) => value && typeof value === 'object' && !Array.isArray(value);
+const sameData = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const isPlaceholder = (value) => typeof value === 'string' && /^\s*(?:\[[^\]]+\][,.!?;:]?\s*)+$/.test(value);
+const isUnchangedPhotoPlaceholder = (photo) => {
+  const index = photo.position + 1;
+  return photo.album === 'foto'
+    && photo.image_url === `assets/img/placeholder/foto-${index}.svg`
+    && photo.caption === `[caption foto ${index}]`
+    && !photo.storage_path;
+};
+
+function refreshDemoDefaults(value, previous, current) {
+  if (value === undefined) return structuredClone(current);
+  if (previous !== undefined && sameData(value, previous)) return structuredClone(current);
+  if (isPlaceholder(value) && !isPlaceholder(current)) return structuredClone(current);
+  if (!isObject(value) || !isObject(current)) return structuredClone(value);
+
+  const result = { ...current, ...value };
+  for (const [key, next] of Object.entries(current)) {
+    result[key] = refreshDemoDefaults(value[key], isObject(previous) ? previous[key] : undefined, next);
+  }
+  return result;
+}
+
 const fileToDataUrl = (file) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(file); });
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`);
 
 async function demoBackend() {
+  const { content: defaultContent, photos: defaultPhotos } = toRows(placeholderContent);
   let state = await idbGet('state');
   if (!state) {
-    const { content, photos } = toRows(placeholderContent);
     const now = new Date().toISOString();
     state = {
-      content: Object.entries(content).map(([slug, data]) => ({ slug, data, updated_at: now })),
-      photos: photos.map((p) => ({ ...p, id: uid(), storage_path: null, created_at: now, updated_at: now })),
+      content: Object.entries(defaultContent).map(([slug, data]) => ({ slug, data, updated_at: now })),
+      photos: defaultPhotos.map((p) => ({ ...p, id: uid(), storage_path: null, created_at: now, updated_at: now })),
       files: {},
+      defaults: structuredClone(defaultContent),
     };
     await idbSet('state', state);
+  } else {
+    // Refresh untouched defaults while preserving values saved through the demo admin.
+    const previousDefaults = state.defaults || {};
+    let changed = false;
+    for (const [slug, defaults] of Object.entries(defaultContent)) {
+      let row = state.content.find((item) => item.slug === slug);
+      if (!row) {
+        row = { slug, data: structuredClone(defaults), updated_at: new Date().toISOString() };
+        state.content.push(row);
+        changed = true;
+      } else {
+        const data = refreshDemoDefaults(row.data, previousDefaults[slug], defaults);
+        if (!sameData(row.data, data)) {
+          row.data = data;
+          changed = true;
+        }
+      }
+    }
+    if (Array.isArray(state.photos) && state.photos.length && state.photos.every(isUnchangedPhotoPlaceholder)) {
+      const previousPhotos = state.photos;
+      const now = new Date().toISOString();
+      state.photos = defaultPhotos.map((photo) => {
+        const previous = previousPhotos.find((item) => item.position === photo.position);
+        return {
+          ...photo,
+          id: previous?.id || uid(),
+          storage_path: null,
+          created_at: previous?.created_at || now,
+          updated_at: now,
+        };
+      });
+      changed = true;
+    }
+    if (!sameData(state.defaults, defaultContent)) {
+      state.defaults = structuredClone(defaultContent);
+      changed = true;
+    }
+    if (changed) await idbSet('state', state);
   }
   const save = () => idbSet('state', state);
   const SESSION = 'gift-demo-session';

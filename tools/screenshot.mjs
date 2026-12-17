@@ -114,14 +114,31 @@ for (const [vpName, vp] of Object.entries(viewports)) {
     if (g === 'foto') {
       const imgs = await page.evaluate(() => [...document.querySelectorAll('main img')].map((im) => im.complete && im.naturalWidth > 0));
       check(`[${vpName}] ${g}: semua foto termuat`, imgs.length > 0 && imgs.every(Boolean), `${imgs.length} foto`);
+      const photos = await page.locator('.polaroid').count();
+      check(`[${vpName}] ${g}: tepat tiga foto asli ditampilkan`, photos === 3, `${photos} polaroid`);
+      const captions = await page.locator('.polaroid__cap').allTextContents();
+      check(`[${vpName}] ${g}: caption sesuai urutan`, captions.join('|') === 'ini pertama kali aku sama faqih ketemu|disini faqih nembak akuu wkwkw|pulang ke serang dalam keadaan punya pacar hehee');
     }
     if (g === 'lagu') {
+      check(`[${vpName}] lagu: cover Photomatics termuat utuh`, await page.locator('.record__cover').evaluate((img) => img.complete && img.naturalWidth > 0 && img.src.includes('cover-lagu-photomatics.webp') && getComputedStyle(img).objectFit === 'contain'));
+      await page.waitForFunction(() => document.querySelector('#status')?.textContent === 'siap diputar' || !document.querySelector('#youtube-link')?.hidden, null, { timeout: 20000 });
       await page.locator('#play').click();
-      await page.waitForTimeout(1500);
-      const [t, paused] = await page.evaluate(() => { const a = document.querySelector('#audio'); return [a.currentTime, a.paused]; });
-      check(`[${vpName}] lagu: audio benar-benar berjalan`, t > 0.2 && !paused, `posisi ${t.toFixed(2)} dtk`);
+      await page.waitForFunction(() => document.querySelector('#status')?.textContent === 'sedang diputar' || !document.querySelector('#youtube-link')?.hidden, null, { timeout: 20000 });
+      const state = await page.evaluate(() => ({
+        playing: document.querySelector('#status').textContent === 'sedang diputar',
+        fallback: !document.querySelector('#youtube-link').hidden,
+        href: document.querySelector('#youtube-link').href,
+      }));
+      check(`[${vpName}] lagu: YouTube aktif atau tautan fallback tampil`, state.playing || state.fallback, state.playing ? 'YouTube sedang diputar' : state.href);
+      if (state.playing) {
+        await page.waitForFunction(() => document.querySelector('#cur').textContent !== '0:00', null, { timeout: 5000 });
+        await page.locator('#play').click();
+        await page.waitForFunction(() => document.querySelector('#status').textContent === 'dijeda', null, { timeout: 5000 });
+        check(`[${vpName}] lagu: tombol pause menghentikan playback`, true);
+      } else {
+        check(`[${vpName}] lagu: tautan fallback membuka video`, state.href === 'https://www.youtube.com/watch?v=1CJZBxJTS_Y');
+      }
       await shot(`3-${g}-diputar`, false);
-      await page.locator('#play').click();
     }
     await shot(`3-${g}`);
 
