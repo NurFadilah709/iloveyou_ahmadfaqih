@@ -1,0 +1,13 @@
+{
+  "name": "digital-gift",
+  "private": true,
+  "type": "module",
+  "description": "Website hadiah digital — Aesthetic Soft Blue Digital Scrapbook",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "shots": "node tools/screenshot.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

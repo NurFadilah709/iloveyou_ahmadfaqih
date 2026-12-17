@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9dcef"/><stop offset="1" stop-color="#7d98b8"/></linearGradient>
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .1 0 0 0 0 .16 0 0 0 0 .28 0 0 0 .08 0"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <circle cx="247.90785373687845" cy="280.8163392917523" r="72" fill="#f8f6f1" opacity=".85"/>
+  <path d="M0 660 C 200 580.0000000000001, 440.00000000000006 740, 800 628 L 800 1000 L 0 1000 Z" fill="#f8f6f1" opacity="0.35"/>
+  <path d="M0 760 C 200 700, 440.00000000000006 820.0000000000001, 800 736 L 800 1000 L 0 1000 Z" fill="#7d98b8" opacity="0.8"/>
+  <path d="M0 860 C 200 809.9999999999999, 440.00000000000006 910, 800 840 L 800 1000 L 0 1000 Z" fill="#1b2a47" opacity="0.55"/>
+  <rect width="800" height="1000" filter="url(#n)"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="60" fill="#1b2a47" opacity=".75">kenangan 2</text>
+  <text x="400" y="576" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="4" font-size="24" fill="#1b2a47" opacity=".55">GANTI LEWAT DASHBOARD</text>
+</svg>

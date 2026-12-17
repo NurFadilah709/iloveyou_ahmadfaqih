@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fa"/><stop offset="1" stop-color="#b7d0e8"/></linearGradient>
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .1 0 0 0 0 .16 0 0 0 0 .28 0 0 0 .08 0"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <circle cx="477.1044722728664" cy="249.99884000429543" r="72" fill="#f8f6f1" opacity=".85"/>
+  <path d="M0 528 C 200 464.00000000000006, 440.00000000000006 592, 800 502.4 L 800 800 L 0 800 Z" fill="#f8f6f1" opacity="0.35"/>
+  <path d="M0 608 C 200 560, 440.00000000000006 656, 800 588.8 L 800 800 L 0 800 Z" fill="#b7d0e8" opacity="0.8"/>
+  <path d="M0 688 C 200 648, 440.00000000000006 728, 800 672 L 800 800 L 0 800 Z" fill="#2a3d63" opacity="0.55"/>
+  <rect width="800" height="800" filter="url(#n)"/>
+  <text x="400" y="416" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="60" fill="#2a3d63" opacity=".75">cover lagu</text>
+  <text x="400" y="472" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="4" font-size="24" fill="#2a3d63" opacity=".55">GANTI LEWAT DASHBOARD</text>
+</svg>

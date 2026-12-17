@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>menu hadiah</title>
+  <meta name="theme-color" content="#eef4fa">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/pages/menu.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="assets/js/pages/menu.js"></script>
+</head>
+<body class="is-loading">
+  <main class="page menu">
+    <header class="menu__head">
+      <div class="menu__bow" data-ornament="bow"></div>
+      <p class="kicker" data-bind="settings.menu.kicker"></p>
+      <h1 class="menu__title" data-bind="settings.menu.title"></h1>
+      <p class="menu__sub" data-bind="settings.menu.subtitle"></p>
+      <div class="divider" data-ornament="heart" aria-hidden="true"></div>
+    </header>
+
+    <nav class="menu__grid" id="gift-grid" aria-label="Pilihan hadiah"></nav>
+
+    <p class="menu__hint">pilih salah satu hadiah untuk dibuka</p>
+  </main>
+
+  <footer class="site-foot">
+    <a class="menu__restart" href="index.html">kembali ke awal</a>
+    <span data-ornament="heart"></span>
+    <span data-bind="settings.footer"></span>
+  </footer>
+</body>
+</html>

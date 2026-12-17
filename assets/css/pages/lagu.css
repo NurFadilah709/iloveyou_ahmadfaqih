@@ -1,0 +1,188 @@
+/* =========== HALAMAN LAGU — mini music player =========== */
+
+.hero--compact { padding-bottom: 20px; }
+
+.player {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  margin-inline: max(20px, calc((100% - 880px) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, 300px) 1fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 72px);
+  padding: clamp(28px, 5vw, 48px);
+  padding-right: clamp(28px, 6vw, 56px);
+  background: var(--noise), var(--card);
+  border-radius: 6px;
+  box-shadow: var(--shadow-lg);
+}
+.player__tape { top: -12px; left: 38px; transform: rotate(-5deg); }
+
+/* ---------- Piringan hitam + cover ---------- */
+.record {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  transition: transform .8s var(--ease);
+}
+.record__vinyl {
+  position: absolute;
+  inset: 3%;
+  transition: transform .9s var(--ease);
+}
+.record__disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 30%, rgba(255, 255, 255, .06) 30.5%, transparent 31%),
+    repeating-radial-gradient(circle, #1b2a47 0 1.5px, #24365a 1.5px 3px),
+    #1b2a47;
+  box-shadow: 0 16px 30px -12px rgba(27, 42, 71, .6), inset 0 0 0 2px rgba(255, 255, 255, .04);
+  display: grid;
+  place-items: center;
+  animation: spin 4s linear infinite;
+  animation-play-state: paused;
+}
+.record__disc::after {
+  /* kilau */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 30deg, transparent 0 10%, rgba(255, 255, 255, .1) 14%, transparent 20% 60%, rgba(255, 255, 255, .08) 64%, transparent 70%);
+}
+.record__label {
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1b2a47 0 7%, var(--baby) 8% 100%);
+  box-shadow: inset 0 0 0 4px var(--powder);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.record__cover {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  background: var(--powder);
+}
+.player.is-playing .record { transform: translateX(-12%); }
+.player.is-playing .record__vinyl { transform: translateX(30%); }
+.player.is-playing .record__disc { animation-play-state: running; }
+
+/* ---------- Info lagu ---------- */
+.track { min-width: 0; }
+.track__status { margin-bottom: 12px; }
+.track__title {
+  font: 500 clamp(2rem, 5vw, 2.8rem)/1.08 var(--serif);
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+.track__artist { margin-top: 6px; font: italic 400 1.25rem var(--serif); color: var(--ink-soft); }
+
+.eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; margin: 18px 0 14px; }
+.eq i { width: 3px; height: 4px; border-radius: 2px; background: var(--dusty); transition: height .3s; }
+.player.is-playing .eq i { animation: eq .9s ease-in-out infinite alternate; }
+.eq i:nth-child(2) { animation-delay: -.3s !important; }
+.eq i:nth-child(3) { animation-delay: -.6s !important; }
+.eq i:nth-child(4) { animation-delay: -.15s !important; }
+.eq i:nth-child(5) { animation-delay: -.45s !important; }
+@keyframes eq { from { height: 4px; } to { height: 18px; } }
+
+/* Progress bar */
+.progress input {
+  --p: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+.progress input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--steel) var(--p), var(--powder) var(--p));
+}
+.progress input::-moz-range-track { height: 4px; border-radius: 4px; background: var(--powder); }
+.progress input::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--steel); }
+.progress input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px; margin-top: -5px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(27, 42, 71, .35);
+}
+.progress input::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--navy); border: 2px solid #fff;
+}
+.progress__time {
+  display: flex;
+  justify-content: space-between;
+  font-size: .78rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls { display: flex; align-items: center; gap: 18px; margin-top: 16px; }
+.ctrl {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(75, 106, 145, .25);
+  background: rgba(255, 255, 255, .7);
+  color: var(--steel);
+  cursor: pointer;
+  transition: background .3s, color .3s, transform .3s var(--ease);
+}
+.ctrl svg { width: 22px; height: 22px; }
+.ctrl:hover { background: #fff; color: var(--navy); }
+.ctrl:active { transform: scale(.94); }
+.ctrl--play {
+  width: 66px;
+  height: 66px;
+  border: 0;
+  background: var(--navy);
+  color: var(--paper);
+  box-shadow: 0 14px 26px -12px rgba(27, 42, 71, .7);
+}
+.ctrl--play svg { width: 26px; height: 26px; }
+.ctrl--play:hover { background: var(--navy-2); color: #fff; }
+.player__error { margin-top: 14px; font-size: .88rem; color: var(--steel); }
+
+/* ---------- Catatan lagu ---------- */
+.song-note {
+  position: relative;
+  max-width: 520px;
+  margin: clamp(40px, 7vw, 64px) auto 0;
+  margin-inline: max(24px, calc((100% - 520px) / 2));
+  padding: 32px 30px 26px;
+  background: var(--noise), #f2f6fb;
+  box-shadow: var(--shadow);
+  rotate: -1.4deg;
+  text-align: center;
+}
+.song-note__tape { top: -12px; left: 50%; margin-left: -52px; transform: rotate(3deg); }
+.song-note__text { margin-top: 10px; font: 400 1.5rem/1.35 var(--hand); color: var(--navy); white-space: pre-line; }
+
+@media (max-width: 720px) {
+  .player { grid-template-columns: 1fr; justify-items: center; text-align: center; margin-inline: 18px; }
+  .record { width: 74%; max-width: 260px; }
+  .track { width: 100%; }
+  .eq { justify-content: center; }
+  .controls { justify-content: center; }
+  .player.is-playing .record { transform: translateX(-10%); }
+  .player.is-playing .record__vinyl { transform: translateX(24%); }
+}

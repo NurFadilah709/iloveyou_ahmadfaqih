@@ -1,0 +1,160 @@
+/* =========== HALAMAN MENU HADIAH =========== */
+
+.menu {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(64px, 10vw, 104px) 20px 40px;
+}
+
+.menu__head { position: relative; text-align: center; margin-bottom: clamp(40px, 7vw, 64px); }
+.menu__bow { width: 86px; margin: 0 auto 14px; transform: rotate(-4deg); }
+.menu__title {
+  font: 500 clamp(2.5rem, 8vw, 4.4rem)/1.04 var(--serif);
+  color: var(--navy);
+  margin: .35em 0 .3em;
+  text-wrap: balance;
+}
+.menu__sub {
+  font: italic 400 clamp(1.1rem, 3vw, 1.32rem)/1.5 var(--serif);
+  color: var(--ink-soft);
+  max-width: 520px;
+  margin: 0 auto 24px;
+}
+
+.menu__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(22px, 3vw, 34px);
+}
+
+/* ---------- Kartu hadiah ---------- */
+.gift-card {
+  --tilt: 0deg;
+  --bg: var(--card);
+  --fg: var(--navy);
+  --soft: var(--ink-soft);
+  --art-bg: radial-gradient(circle at 35% 30%, #fff, var(--powder) 75%);
+  --art-fg: var(--steel);
+  position: relative;
+  flex: 0 1 calc((100% - 2 * clamp(22px, 3vw, 34px)) / 3);
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 330px;
+  padding: 30px 28px 26px;
+  color: var(--fg);
+  text-decoration: none;
+  background: var(--noise), var(--bg);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  transform: rotate(var(--tilt));
+  transition: transform .55s var(--ease), box-shadow .55s var(--ease);
+}
+.gift-card::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(75, 106, 145, .25);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.gift-card:hover, .gift-card:focus-visible {
+  transform: rotate(0deg) translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.gift-card--powder { --bg: var(--powder); --art-bg: radial-gradient(circle at 35% 30%, #fff, var(--mist) 75%); }
+.gift-card--mist { --bg: #f1f6fb; }
+.gift-card--navy {
+  --bg: linear-gradient(160deg, var(--navy-2), var(--navy));
+  --fg: var(--paper);
+  --soft: var(--baby);
+  --art-bg: radial-gradient(circle at 35% 30%, rgba(219, 232, 244, .28), rgba(219, 232, 244, .08) 75%);
+  --art-fg: var(--powder);
+  --icon-fill: #24365a;
+}
+.gift-card--navy::after { border-color: rgba(219, 232, 244, .25); }
+
+.gift-card__top { display: flex; justify-content: space-between; align-items: baseline; width: 100%; }
+.gift-card__no { font: italic 500 1.15rem var(--serif); color: var(--soft); }
+.gift-card__heart { width: 14px; color: var(--soft); opacity: .7; }
+
+.gift-card__art {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 22px 0 22px;
+  border-radius: 50%;
+  background: var(--art-bg);
+  color: var(--art-fg);
+  box-shadow: inset 0 0 0 1px rgba(75, 106, 145, .12);
+  transition: transform .6s var(--spring);
+}
+.gift-card__art svg { width: 50px; height: 50px; }
+.gift-card:hover .gift-card__art { transform: rotate(-8deg) scale(1.06); }
+
+.gift-card__title {
+  font: 500 clamp(1.7rem, 3.2vw, 2rem)/1.1 var(--serif);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.gift-card__desc {
+  margin-top: 10px;
+  font-size: .92rem;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.gift-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  margin-top: auto;
+  padding-top: 20px;
+  font: 500 .7rem var(--sans);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.gift-card__cta svg { width: 16px; transition: transform .4s var(--ease); }
+.gift-card:hover .gift-card__cta svg { transform: translateX(5px); }
+.gift-card .washi { top: -13px; left: 50%; margin-left: -52px; transform: rotate(var(--tape-tilt, -3deg)); }
+
+.menu__hint {
+  margin-top: clamp(40px, 6vw, 56px);
+  text-align: center;
+  font: 400 1.35rem var(--hand);
+  color: var(--dusty);
+}
+.menu__restart {
+  color: var(--steel);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(75, 106, 145, .3);
+}
+.menu__restart:hover { border-color: var(--steel); }
+
+/* ---------- HP: kartu horizontal ---------- */
+@media (max-width: 700px) {
+  .menu__grid { flex-direction: column; gap: 22px; }
+  .gift-card {
+    flex: none;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    grid-template-areas: "art top" "art title" "art desc" "art cta";
+    column-gap: 18px;
+    align-items: start;
+    padding: 22px 20px 20px;
+  }
+  .gift-card__top { grid-area: top; }
+  .gift-card__heart { display: none; }
+  .gift-card__art { grid-area: art; width: 76px; height: 76px; margin: 4px 0 0; align-self: center; }
+  .gift-card__art svg { width: 40px; height: 40px; }
+  .gift-card__title { grid-area: title; font-size: 1.5rem; margin-top: 2px; }
+  .gift-card__desc { grid-area: desc; margin-top: 4px; font-size: .88rem; }
+  .gift-card__cta { grid-area: cta; padding-top: 10px; }
+  .gift-card .washi { width: 72px; height: 20px; margin-left: -36px; top: -10px; }
+}

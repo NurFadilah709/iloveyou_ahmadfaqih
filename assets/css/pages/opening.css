@@ -1,0 +1,224 @@
+/* =========== HALAMAN PEMBUKA =========== */
+
+.opening {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 28px;
+  padding: 72px 22px 56px;
+}
+
+.opening__stack {
+  position: relative;
+  width: min(460px, 100%);
+}
+
+/* Tumpukan kertas di belakang kartu */
+.opening__sheet { position: absolute; inset: 0; box-shadow: var(--shadow-sm); }
+.opening__sheet--a { background: var(--noise), var(--powder); transform: rotate(-4.5deg) translate(-8px, 10px); }
+.opening__sheet--b { background: var(--noise), #f2f6fb; transform: rotate(2.6deg) translate(6px, 4px); }
+
+.opening__card {
+  padding: 70px clamp(24px, 7vw, 44px) 40px;
+  text-align: center;
+  transform: rotate(-.6deg);
+  animation: card-in 1.1s var(--ease) .1s backwards;
+}
+@keyframes card-in {
+  from { opacity: 0; transform: rotate(-4deg) translateY(30px) scale(.97); }
+}
+
+.opening__bow {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 118px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 8px rgba(27, 42, 71, .14));
+  animation: bow-in 1s var(--spring) .7s backwards;
+  z-index: 4;
+}
+@keyframes bow-in { from { opacity: 0; transform: translateX(-50%) translateY(-14px) scale(.6) rotate(-10deg); } }
+
+.opening__tape--l { top: 18px; left: -26px; transform: rotate(-40deg); }
+.opening__tape--r { bottom: 26px; left: -34px; transform: rotate(52deg); width: 84px; }
+
+.opening__kicker { margin-bottom: 18px; }
+
+.opening__question {
+  font: italic 500 clamp(2.05rem, 8vw, 2.9rem)/1.08 var(--serif);
+  color: var(--navy);
+  margin-bottom: 22px;
+  text-wrap: balance;
+}
+
+.opening__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.opening__yes {
+  min-width: 210px;
+  transform: scale(var(--grow, 1));
+  transition: transform .55s var(--spring), background-color .3s, box-shadow .3s;
+  z-index: 2;
+}
+.opening__yes:hover { transform: scale(var(--grow, 1)) translateY(-2px); }
+.opening__yes::after {
+  /* kilau halus */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .22) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: sheen 4.5s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+@keyframes sheen { 0%, 60% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
+
+/* Tempat tombol "gamau" — tetap menjaga ukuran saat tombolnya kabur */
+.opening__no-slot { display: inline-flex; min-height: 48px; min-width: 150px; justify-content: center; }
+.opening__no { min-width: 150px; }
+.opening__no.is-escaping {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  margin: 0;
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+  transition: transform .55s var(--spring), opacity .5s, background-color .3s;
+  box-shadow: var(--shadow);
+  background: rgba(255, 255, 255, .92);
+}
+.opening__no.is-gone { opacity: 0; pointer-events: none; transform: translate(var(--x, 0), var(--y, 0)) scale(.4) rotate(20deg); }
+
+.opening__actions { margin-bottom: 30px; }
+
+/* ---------- Gelembung reaksi sedih ---------- */
+.sad-bubble {
+  --tail: 50%;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 61;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: min(272px, calc(100vw - 24px));
+  padding: 9px 16px 9px 9px;
+  background: var(--noise), var(--card);
+  border: 1px solid rgba(75, 106, 145, .2);
+  border-radius: 20px;
+  box-shadow: 0 14px 30px -14px rgba(27, 42, 71, .35), 0 2px 6px -2px rgba(27, 42, 71, .1);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(var(--bx, 0), var(--by, 0)) translateY(6px);
+  transform-origin: var(--tail) 100%;
+  transition: transform .55s var(--spring), opacity .35s var(--ease);
+}
+.sad-bubble.is-shown { opacity: 1; transform: translate(var(--bx, 0), var(--by, 0)); }
+.sad-bubble.is-below { transform-origin: var(--tail) 0; }
+/* ekor gelembung */
+.sad-bubble::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--tail) - 7px);
+  bottom: -7px;
+  width: 13px;
+  height: 13px;
+  background: var(--card);
+  border-right: 1px solid rgba(75, 106, 145, .2);
+  border-bottom: 1px solid rgba(75, 106, 145, .2);
+  transform: rotate(45deg);
+  border-bottom-right-radius: 3px;
+}
+.sad-bubble.is-below::after { bottom: auto; top: -7px; transform: rotate(225deg); }
+
+.sad-bubble__face { flex: none; width: 40px; height: 40px; }
+.sad-bubble__face svg { width: 100%; height: 100%; }
+.sad-bubble__text {
+  font: 500 1.28rem/1.15 var(--hand);
+  color: var(--navy);
+  text-wrap: balance;
+}
+
+/* "bounce" lembut tiap reaksi baru */
+.sad-bubble.is-pop { animation: bubble-pop .6s var(--spring); }
+.sad-bubble.is-pop .sad-bubble__text { animation: bubble-text .5s var(--ease) .05s backwards; }
+.sad-bubble.is-pop .sad-bubble__face { animation: face-wobble .9s ease-in-out; }
+@keyframes bubble-pop { 0% { scale: .86; } 55% { scale: 1.05; } 100% { scale: 1; } }
+@keyframes bubble-text { from { opacity: 0; translate: 0 5px; } }
+@keyframes face-wobble { 0%, 100% { rotate: 0deg; } 25% { rotate: -8deg; } 50% { rotate: 6deg; } 75% { rotate: -3deg; } }
+.sad-tear { animation: tear 2.4s ease-in infinite; }
+@keyframes tear {
+  0%, 30% { transform: translateY(0); opacity: 0; }
+  40% { opacity: 1; }
+  85% { transform: translateY(7px); opacity: .9; }
+  100% { transform: translateY(9px); opacity: 0; }
+}
+
+.opening__sprig {
+  position: absolute;
+  right: -22px;
+  bottom: -34px;
+  width: 118px;
+  transform: rotate(-6deg);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.opening__foot {
+  font: italic 400 1rem var(--serif);
+  color: var(--dusty);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 560px) {
+  .opening__actions { flex-direction: row; justify-content: center; gap: 14px; }
+  .opening__yes { min-width: 0; }
+}
+
+/* Hati-hati kecil yang melayang pelan */
+.sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.sky span {
+  position: absolute;
+  bottom: -30px;
+  left: var(--x);
+  width: var(--s);
+  color: var(--c);
+  opacity: 0;
+  animation: drift var(--dur) linear var(--delay) infinite;
+}
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(-8deg); opacity: 0; }
+  12% { opacity: var(--o); }
+  50% { transform: translate(var(--sway), -55vh) rotate(8deg); }
+  85% { opacity: var(--o); }
+  100% { transform: translate(0, -112vh) rotate(-6deg); opacity: 0; }
+}
+
+/* Tirai transisi saat memilih "siap" */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--noise), radial-gradient(circle at 50% 45%, var(--mist), var(--powder) 70%);
+  clip-path: circle(0 at var(--cx, 50%) var(--cy, 50%));
+  transition: clip-path 1s cubic-bezier(.65, 0, .35, 1);
+}
+.curtain.is-open { clip-path: circle(150% at var(--cx, 50%) var(--cy, 50%)); }
+.curtain__heart { width: 44px; color: var(--steel); opacity: 0; transform: scale(.4); transition: opacity .5s .55s, transform .8s var(--spring) .55s; }
+.curtain.is-open .curtain__heart { opacity: 1; transform: scale(1); animation: beat 1.2s ease-in-out 1.2s infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }

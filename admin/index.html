@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#eef4fa">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script type="module" src="../assets/js/admin/app.js"></script>
+</head>
+<body class="admin" data-view="boot">
+
+  <!-- Memuat -->
+  <div id="boot-view" class="boot" role="status">
+    <span class="loading__heart" data-ornament="heart"></span>
+    <span>Membuka ruang admin…</span>
+  </div>
+
+  <!-- Supabase belum diatur (website online tanpa konfigurasi) -->
+  <main id="setup-view" class="gate" hidden>
+    <div class="gate__card paper">
+      <p class="kicker">ruang admin</p>
+      <h1 class="gate__title">Belum terhubung</h1>
+      <p class="gate__text">Database belum dihubungkan ke website ini, jadi dashboard belum bisa dipakai.</p>
+      <a class="btn btn--ghost btn--sm" href="../index.html">kembali ke website</a>
+    </div>
+  </main>
+
+  <!-- Login -->
+  <main id="login-view" class="gate" hidden>
+    <div class="gate__card paper">
+      <span class="washi washi--dots gate__tape" aria-hidden="true"></span>
+      <div class="gate__bow" data-ornament="bow"></div>
+      <p class="kicker">ruang admin</p>
+      <h1 class="gate__title">Masuk</h1>
+      <p class="gate__text">Kelola isi hadiah digitalmu.</p>
+
+      <div class="demo-note" id="demo-note" hidden>
+        <p><strong>Mode demo lokal.</strong> Supabase belum dihubungkan, jadi data hanya tersimpan di browser laptop ini. Mode ini otomatis mati setelah Supabase terhubung.</p>
+        <button type="button" class="btn btn--primary btn--block" id="demo-login">Masuk mode demo</button>
+      </div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" required inputmode="email">
+        </div>
+        <div class="field">
+          <label class="field__label" for="login-password">Password</label>
+          <div class="pw">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="pw__toggle" id="pw-toggle" aria-pressed="false" aria-controls="login-password">lihat</button>
+          </div>
+        </div>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary btn--block">Masuk</button>
+      </form>
+      <a class="gate__back" href="../index.html">← kembali ke website</a>
+    </div>
+  </main>
+
+  <!-- Login berhasil tapi bukan admin -->
+  <main id="denied-view" class="gate" hidden>
+    <div class="gate__card paper">
+      <p class="kicker">akses ditolak</p>
+      <h1 class="gate__title">Bukan akun admin</h1>
+      <p class="gate__text">Akun <strong id="denied-email"></strong> tidak punya izin untuk mengubah website ini.</p>
+      <button type="button" class="btn btn--ghost btn--sm" data-logout>Keluar</button>
+    </div>
+  </main>
+
+  <!-- Dashboard -->
+  <div id="app-view" class="shell" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Menu admin">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo" data-ornament="heart"></span>
+        <div>
+          <p class="sidebar__name">Ruang Admin</p>
+          <p class="sidebar__sub">hadiah digital</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar__foot">
+        <p class="sidebar__user" id="user-email"></p>
+        <a class="nav__link nav__link--soft" id="side-site" href="../index.html" target="_blank" rel="noopener">Lihat website</a>
+        <button type="button" class="nav__link nav__link--soft" id="side-logout" data-logout>Keluar</button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="workspace">
+      <header class="appbar">
+        <button type="button" class="appbar__menu" id="menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"></button>
+        <p class="appbar__title" id="appbar-title">Dashboard</p>
+        <span class="mode-badge" id="mode-badge" hidden>mode demo</span>
+      </header>
+      <main class="content" id="content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <dialog class="confirm paper" id="confirm">
+    <form method="dialog">
+      <h2 class="confirm__title"></h2>
+      <p class="confirm__msg"></p>
+      <div class="confirm__actions">
+        <button class="btn btn--ghost btn--sm" value="cancel">Batal</button>
+        <button class="btn btn--primary btn--sm" value="ok">Ya</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

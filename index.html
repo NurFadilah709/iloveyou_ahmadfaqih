@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>untukmu</title>
+  <meta name="description" content="sebuah kejutan kecil">
+  <meta name="theme-color" content="#eef4fa">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/pages/opening.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="assets/js/pages/opening.js"></script>
+</head>
+<body class="is-loading">
+  <div class="sky" aria-hidden="true"></div>
+
+  <main class="page opening">
+    <div class="opening__stack">
+      <div class="paper opening__sheet opening__sheet--a" aria-hidden="true"></div>
+      <div class="paper opening__sheet opening__sheet--b" aria-hidden="true"></div>
+
+      <section class="paper opening__card" aria-labelledby="question">
+        <span class="washi washi--dots opening__tape opening__tape--l" aria-hidden="true"></span>
+        <span class="washi opening__tape opening__tape--r" aria-hidden="true"></span>
+        <div class="opening__bow" data-ornament="bow"></div>
+
+        <p class="kicker opening__kicker" data-bind="settings.opening.kicker"></p>
+        <h1 class="opening__question" id="question" data-bind="settings.opening.question"></h1>
+        <div class="divider" data-ornament="heart" aria-hidden="true"></div>
+
+        <div class="opening__actions">
+          <button type="button" class="btn btn--primary opening__yes" id="btn-yes" data-bind="settings.opening.yesLabel"></button>
+          <span class="opening__no-slot" id="no-slot">
+            <button type="button" class="btn btn--ghost opening__no" id="btn-no" data-bind="settings.opening.noLabel"></button>
+          </span>
+        </div>
+
+        <p class="sr-only" id="response" aria-live="polite"></p>
+
+        <div class="opening__sprig" data-ornament="sprig"></div>
+      </section>
+    </div>
+
+    <p class="opening__foot" data-bind="settings.opening.footnote"></p>
+  </main>
+
+  <!-- Gelembung reaksi sedih (mengikuti tombol "gamau, males") -->
+  <div class="sad-bubble" id="sad-bubble" aria-hidden="true">
+    <span class="sad-bubble__face" data-ornament="sadFace"></span>
+    <p class="sad-bubble__text" id="sad-bubble-text"></p>
+  </div>
+
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <span class="curtain__heart" data-ornament="heart"></span>
+  </div>
+</body>
+</html>

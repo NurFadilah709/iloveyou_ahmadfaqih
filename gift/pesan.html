@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pesan</title>
+  <meta name="theme-color" content="#eef4fa">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/pages/pesan.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../assets/js/pages/pesan.js"></script>
+</head>
+<body class="is-loading">
+  <header class="topbar">
+    <a class="back-link" href="../menu.html" data-icon="arrowLeft">menu hadiah</a>
+    <span class="topbar__crumb">No. 04 — Pesan</span>
+  </header>
+
+  <main class="page">
+    <section class="hero hero--compact">
+      <span class="hero__no" aria-hidden="true">04</span>
+      <p class="kicker">Pesan</p>
+      <h1 class="hero__title" data-bind="pesan.title"></h1>
+    </section>
+
+    <section class="letter-scene" id="scene">
+      <!-- Amplop tertutup -->
+      <div class="envelope-wrap" id="envelope-wrap">
+        <button type="button" class="envelope" id="envelope" aria-label="Buka amplop surat">
+          <span class="envelope__back"></span>
+          <span class="envelope__letter"><span></span><span></span><span></span></span>
+          <span class="envelope__front"></span>
+          <span class="envelope__flap"></span>
+          <span class="envelope__seal" data-ornament="seal"></span>
+        </button>
+        <p class="envelope__hint">ketuk amplop untuk membuka</p>
+      </div>
+
+      <!-- Surat -->
+      <article class="letter" id="letter" hidden>
+        <div class="letter__bow" data-ornament="bow"></div>
+        <span class="washi washi--dots letter__tape" aria-hidden="true"></span>
+        <p class="letter__date" data-bind="pesan.date"></p>
+        <p class="letter__greeting" data-bind="pesan.greeting"></p>
+        <div class="letter__body" id="letter-body"></div>
+        <p class="letter__closing" data-bind="pesan.closing"></p>
+        <p class="letter__signature" data-bind="pesan.signature"></p>
+        <div class="letter__sprig" data-ornament="sprig"></div>
+      </article>
+
+      <button type="button" class="btn btn--ghost btn--sm letter__refold" id="refold" hidden>lipat kembali suratnya</button>
+    </section>
+  </main>
+
+  <nav class="gift-nav" data-gift-nav aria-label="Navigasi hadiah"></nav>
+</body>
+</html>

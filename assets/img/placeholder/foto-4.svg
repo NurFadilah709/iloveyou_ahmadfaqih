@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="750" viewBox="0 0 1000 750">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6eef7"/><stop offset="1" stop-color="#a9c3de"/></linearGradient>
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .1 0 0 0 0 .16 0 0 0 0 .28 0 0 0 .08 0"/></filter>
+  </defs>
+  <rect width="1000" height="750" fill="url(#g)"/>
+  <circle cx="287.26475505368455" cy="248.4598153280412" r="67.5" fill="#f8f6f1" opacity=".85"/>
+  <path d="M0 495 C 250 435.00000000000006, 550 555, 1000 471 L 1000 750 L 0 750 Z" fill="#f8f6f1" opacity="0.35"/>
+  <path d="M0 570 C 250 525, 550 615, 1000 552 L 1000 750 L 0 750 Z" fill="#a9c3de" opacity="0.8"/>
+  <path d="M0 645 C 250 607.5, 550 682.5, 1000 630 L 1000 750 L 0 750 Z" fill="#4b6a91" opacity="0.55"/>
+  <rect width="1000" height="750" filter="url(#n)"/>
+  <text x="500" y="390" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="56.25" fill="#4b6a91" opacity=".75">foto 4</text>
+  <text x="500" y="442.5" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="4" font-size="22.5" fill="#4b6a91" opacity=".55">GANTI LEWAT DASHBOARD</text>
+</svg>
